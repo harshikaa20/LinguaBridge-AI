@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Language Translator | LinguaBridge AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #070b16;
+            color: #ffffff;
+        }
+
+        nav {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #202b40;
+            background: #0b1220;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #20d9e8;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav a {
+            color: #c4d1e3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #20d9e8;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 55px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .heading h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 span {
+            color: #20d9e8;
+        }
+
+        .heading p {
+            color: #9baac0;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .translator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #111c2e;
+            border: 1px solid #25364e;
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #20d9e8;
+            transform: translateY(-4px);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: #153541;
+            color: #20d9e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .card h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #9baac0;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .preview {
+            height: 250px;
+            background: #091321;
+            border: 1px dashed #38536c;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        #camera {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        #cameraPlaceholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: #8fa3bb;
+        }
+
+        #cameraPlaceholder i {
+            font-size: 48px;
+            color: #20d9e8;
+        }
+
+        #cameraPlaceholder span {
+            font-size: 14px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #20d9e8;
+            color: #07111e;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .action-btn:hover {
+            background: #13b9c8;
+            transform: scale(1.01);
+        }
+
+        .stop-btn {
+            background: #26364c;
+            color: white;
+        }
+
+        .stop-btn:hover {
+            background: #344a65;
+        }
+
+        .text-area {
+            width: 100%;
+            min-height: 145px;
+            padding: 16px;
+            background: #091321;
+            border: 1px solid #38536c;
+            border-radius: 11px;
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .text-area:focus {
+            border-color: #20d9e8;
+        }
+
+        .text-area::placeholder {
+            color: #71839c;
+        }
+
+        #recognitionStatus {
+            margin-top: 12px;
+            color: #9baac0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        #recognizedText {
+            color: #20d9e8;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        #signResult {
+            margin-top: 20px;
+            color: #20d9e8;
+            line-height: 1.7;
+        }
+
+        .info {
+            margin-top: 35px;
+            padding: 23px;
+            background: #101c2c;
+            border-left: 4px solid #20d9e8;
+            border-radius: 10px;
+            color: #aebdd0;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .info strong {
+            color: #20d9e8;
+        }
+
+        @media(max-width: 800px) {
+            .translator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LinguaBridge <span>AI</span></div>
+
+    <a href="/dashboard">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Sign Language <span>Translator</span></h1>
+
+        <p>
+            Breaking communication barriers with AI-powered
+            Indian Sign Language translation.
+        </p>
+    </div>
+
+    <div class="translator-grid">
+
+        <!-- SIGN TO TAMIL -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-hand"></i>
+            </div>
+
+            <h2>Sign → Tamil Text</h2>
+
+            <p>
+                Show hand gestures through your webcam.
+                Start the camera to prepare for sign recognition.
+            </p>
+
+            <div class="preview">
+
+                <video id="camera"
+                       autoplay
+                       playsinline>
+                </video>
+
+                <div id="cameraPlaceholder">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Webcam preview will appear here</span>
+                </div>
+
+            </div>
+
+            <button class="action-btn"
+                    onclick="startRecognition()">
+
+                <i class="fa-solid fa-video"></i>
+                Start Sign Recognition
+
+            </button>
+
+            <button class="action-btn stop-btn"
+                    onclick="stopCamera()">
+
+                <i class="fa-solid fa-stop"></i>
+                Stop Camera
+
+            </button>
+
+            <p id="recognitionStatus">
+                Camera is currently stopped.
+            </p>
+
+            <div id="recognizedText"></div>
+
+        </div>
+
+
+        <!-- TAMIL TO SIGN -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-language"></i>
+            </div>
+
+            <h2>Tamil Text → Sign</h2>
+
+            <p>
+                Enter Tamil text to explore the corresponding
+                Indian Sign Language demonstrations.
+            </p>
+
+            <textarea
+                class="text-area"
+                id="tamilText"
+                placeholder="தமிழில் உங்கள் செய்தியை உள்ளிடவும்...">
+            </textarea>
+
+            <button class="action-btn"
+                    onclick="showSign()">
+
+                <i class="fa-solid fa-hands-asl-interpreting"></i>
+                Show Sign Demonstration
+
+            </button>
+
+            <div id="signResult"></div>
+
+        </div>
+
+    </div>
+
+    <div class="info">
+
+        <strong>
+            <i class="fa-solid fa-circle-info"></i>
+            About this feature
+        </strong>
+
+        <br>
+
+        This module is designed for Tamil-speaking users
+        and uses Indian Sign Language (ISL).
+
+        Live webcam preview is available.
+        AI-based sign recognition and sign demonstrations
+        will be connected in the next development stages.
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // CAMERA STREAM
+
+    let cameraStream = null;
+
+    // START WEBCAM
+
+    async function startRecognition() {
+
+        const status =
+            document.getElementById("recognitionStatus");
+
+        const video =
+            document.getElementById("camera");
+
+        const placeholder =
+            document.getElementById("cameraPlaceholder");
+
+        try {
+
+            if (!navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia) {
+
+                throw new Error(
+                    "Camera API is unavailable. Open this page using localhost."
+                );
+
+            }
+
+            status.innerText = "Starting camera...";
+
+            cameraStream =
+                await navigator.mediaDevices.getUserMedia({
+
+                    video: {
+                        facingMode: "user"
+                    },
+
+                    audio: false
+
+                });
+
+            video.srcObject = cameraStream;
+
+            await video.play();
+
+            video.style.display = "block";
+
+            placeholder.style.display = "none";
+
+            status.innerText =
+                "Camera started successfully! Live preview is active.";
+
+        }
+
+        catch (error) {
+
+            console.error("Camera error:", error);
+
+            status.innerText =
+                "Camera error: " + error.message +
+                ". Please allow camera permission.";
+
+        }
+
+    }
+
+
+    // STOP WEBCAM
+
+    function stopCamera() {
+
+        const video =
+            document.getElementById("camera");
+
+        const placeholder =
+            document.getElementById("cameraPlaceholder");
+
+        const status =
+            document.getElementById("recognitionStatus");
+
+        if (cameraStream) {
+
+            cameraStream.getTracks().forEach(track => {
+                track.stop();
+            });
+
+            cameraStream = null;
+
+        }
+
+        video.srcObject = null;
+
+        video.style.display = "none";
+
+        placeholder.style.display = "flex";
+
+        status.innerText = "Camera stopped.";
+
+    }
+
+
+    // TAMIL TEXT TO SIGN
+
+    function showSign() {
+
+        const text =
+            document.getElementById("tamilText").value.trim();
+
+        const result =
+            document.getElementById("signResult");
+
+        if (!text) {
+
+            result.innerText =
+                "Please enter some Tamil text first.";
+
+            return;
+
+        }
+
+        result.innerText =
+            "Your Tamil message: " + text +
+            ". Sign demonstrations will be connected in the next step.";
+
+    }
+
+    // STOP CAMERA WHEN LEAVING PAGE
+
+    window.addEventListener("beforeunload", stopCamera);
+
+</script>
+
+</body>
+</html>

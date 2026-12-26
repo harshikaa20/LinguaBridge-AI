@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | LinguaBridge AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: #070b16;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        nav {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1220;
+            border-bottom: 1px solid #202b40;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #20d9e8;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .home-link {
+            text-decoration: none;
+            color: #c4d1e3;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            color: #20d9e8;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1250px;
+            margin: 65px auto;
+        }
+
+        .welcome {
+            margin-bottom: 45px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 span {
+            color: #20d9e8;
+        }
+
+        .welcome p {
+            color: #9baac0;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #111c2e;
+            border: 1px solid #25364e;
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #20d9e8;
+            box-shadow: 0 12px 35px rgba(32, 217, 232, 0.08);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: #153541;
+            color: #20d9e8;
+            font-size: 25px;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .card p {
+            color: #9baac0;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .card-button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 9px;
+            background: #20d9e8;
+            color: #07111e;
+            font-weight: 800;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .card-button:hover {
+            background: #13b9c8;
+        }
+
+        .info {
+            margin-top: 45px;
+            padding: 25px;
+            border-radius: 13px;
+            background: #101c2c;
+            border-left: 4px solid #20d9e8;
+            color: #aebdd0;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .info strong {
+            color: #20d9e8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #71839c;
+            font-size: 13px;
+            border-top: 1px solid #202b40;
+        }
+
+        @media(max-width: 950px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+                margin: 40px auto;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LinguaBridge <span>AI</span></div>
+
+    <a href="/" class="home-link">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome to <span>LinguaBridge AI</span></h1>
+
+        <p>
+            Your intelligent multilingual communication platform.
+            Translate text, documents and explore sign language
+            communication in one place.
+        </p>
+    </section>
+
+    <h2 class="section-heading">
+        Explore Translation Services
+    </h2>
+
+    <section class="cards">
+
+        <!-- TEXT TRANSLATOR -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-language"></i>
+            </div>
+
+            <h2>Text Translator</h2>
+
+            <p>
+                Translate text between supported Indian and
+                international languages using AI-powered
+                translation models.
+            </p>
+
+            <a href="/translator" class="card-button">
+                Open Text Translator
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- DOCUMENT TRANSLATOR -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <h2>Document Translator</h2>
+
+            <p>
+                Upload PDF, DOCX or TXT documents and translate
+                their readable text into your selected language.
+            </p>
+
+            <a href="/document" class="card-button">
+                Open Document Translator
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- SIGN LANGUAGE TRANSLATOR -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-hands-asl-interpreting"></i>
+            </div>
+
+            <h2>Sign Language Translator</h2>
+
+            <p>
+                Explore Indian Sign Language communication
+                designed for Tamil-speaking users.
+                Convert supported hand signs into Tamil text
+                and explore sign demonstrations.
+            </p>
+
+            <a href="/sign-translator" class="card-button">
+                Open Sign Translator
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="info">
+        <strong>
+            <i class="fa-solid fa-lightbulb"></i>
+            About LinguaBridge AI
+        </strong>
+
+        <br>
+
+        LinguaBridge AI aims to make communication easier
+        through multilingual translation and sign language
+        technology. More communication features will be
+        introduced as the project develops.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 LinguaBridge AI | AI-Powered Multilingual Communication
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaBridge AI | Document Translator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1020;
+    --panel: #121a2e;
+    --border: rgba(255,255,255,.09);
+    --cyan: #4ce1df;
+    --muted: #929eb8;
+    --white: #f5f7fc;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#4ce1df,#6479ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b1020;
+    font-size: 19px;
+}
+
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-name span {
+    color: var(--cyan);
+}
+
+.back-btn {
+    color: #d9e1f1;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+}
+
+.heading h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px,4vw,42px);
+    margin-bottom: 13px;
+}
+
+.heading h1 span {
+    color: var(--cyan);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.translator-panel {
+    background: linear-gradient(145deg,#151f35,#11192c);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.section-label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.language-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: #0b1427;
+    border: 1px solid var(--border);
+    color: var(--white);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--cyan);
+}
+
+.upload-area {
+    border: 2px dashed rgba(76,225,223,.35);
+    background: rgba(76,225,223,.035);
+    border-radius: 15px;
+    padding: 45px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.upload-area:hover {
+    border-color: var(--cyan);
+    background: rgba(76,225,223,.07);
+}
+
+.upload-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: rgba(76,225,223,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 27px;
+    margin: 0 auto 20px;
+}
+
+.upload-area h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.upload-area input {
+    display: none;
+}
+
+.file-name {
+    color: var(--cyan);
+    font-size: 14px;
+    margin-top: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.translate-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg,#4ce1df,#6479ff);
+    color: #081020;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.translate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(76,225,223,.18);
+}
+
+.translate-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status-box {
+    display: none;
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(76,225,223,.07);
+    border: 1px solid rgba(76,225,223,.18);
+    color: var(--cyan);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.status-box.error {
+    color: #ff8b9b;
+    background: rgba(255,80,100,.07);
+    border-color: rgba(255,80,100,.2);
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.info-card {
+    padding: 17px;
+    background: #101a2d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.info-card i {
+    color: var(--cyan);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    border-top: 1px solid var(--border);
+    color: #68758f;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        padding: 0 5%;
+        height: 72px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 40px 5%;
+    }
+
+    .translator-panel {
+        padding: 20px;
+    }
+
+    .language-row,
+    .info-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-language"></i>
+        </div>
+        <div class="brand-name">
+            LinguaBridge <span>AI</span>
+        </div>
+    </div>
+
+    <a href="/dashboard" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <div class="eyebrow">AI-POWERED DOCUMENT PROCESSING</div>
+        <h1>Document <span>Translator</span></h1>
+        <p>
+            Upload your document, select your languages and let
+            our AI models translate its contents.
+        </p>
+    </section>
+
+    <section class="translator-panel">
+
+        <form id="documentForm">
+
+            <div class="language-row">
+
+                <div>
+                    <label class="section-label" for="sourceLanguage">
+                        Translate From
+                    </label>
+
+                    <select id="sourceLanguage" name="source_language" required>
+                        <optgroup label="Indian Languages">
+                            <option value="en">English</option>
+                            <option value="ta">Tamil</option>
+                            <option value="hi">Hindi</option>
+                            <option value="te">Telugu</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="kn">Kannada</option>
+                            <option value="bn">Bengali</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="mr">Marathi</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="as">Assamese</option>
+                            <option value="or">Odia</option>
+                            <option value="ur">Urdu</option>
+                            <option value="ne">Nepali</option>
+                            <option value="sa">Sanskrit</option>
+                        </optgroup>
+
+                        <optgroup label="International Languages">
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="ru">Russian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ar">Arabic</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="section-label" for="targetLanguage">
+                        Translate To
+                    </label>
+
+                    <select id="targetLanguage" name="target_language" required>
+                        <optgroup label="Indian Languages">
+                            <option value="en">English</option>
+                            <option value="ta" selected>Tamil</option>
+                            <option value="hi">Hindi</option>
+                            <option value="te">Telugu</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="kn">Kannada</option>
+                            <option value="bn">Bengali</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="mr">Marathi</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="as">Assamese</option>
+                            <option value="or">Odia</option>
+                            <option value="ur">Urdu</option>
+                            <option value="ne">Nepali</option>
+                            <option value="sa">Sanskrit</option>
+                        </optgroup>
+
+                        <optgroup label="International Languages">
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="ru">Russian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ar">Arabic</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+            </div>
+
+            <label class="section-label">Upload Your Document</label>
+
+            <label class="upload-area" for="documentFile">
+                <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
+                <h3>Choose a document to upload</h3>
+
+                <p>
+                    Click here to browse your files<br>
+                    Supported formats: PDF, DOCX and TXT<br>
+                    Maximum file size: 10 MB
+                </p>
+
+                <input
+                    type="file"
+                    id="documentFile"
+                    name="document"
+                    accept=".pdf,.docx,.txt"
+                    required
+                >
+
+                <div class="file-name" id="fileName">
+                    No document selected
+                </div>
+            </label>
+
+            <button type="submit" class="translate-btn" id="translateButton">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Translate Document
+            </button>
+
+        </form>
+
+        <div class="status-box" id="statusBox"></div>
+
+        <div class="info-row">
+            <div class="info-card">
+                <i class="fa-solid fa-file-pdf"></i>
+                <p>PDF Support</p>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-file-word"></i>
+                <p>Word Support</p>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-download"></i>
+                <p>Download Translation</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 LinguaBridge AI · AI-Powered Multilingual Communication
+</footer>
+
+<script>
+
+const documentForm = document.getElementById("documentForm");
+const documentFile = document.getElementById("documentFile");
+const fileName = document.getElementById("fileName");
+const statusBox = document.getElementById("statusBox");
+const translateButton = document.getElementById("translateButton");
+
+documentFile.addEventListener("change", function() {
+
+    if (this.files.length > 0) {
+
+        const file = this.files[0];
+
+        fileName.textContent = file.name;
+
+        if (file.size > 10 * 1024 * 1024) {
+            showStatus("File exceeds the 10 MB size limit.", true);
+            documentFile.value = "";
+            fileName.textContent = "No document selected";
+        } else {
+            statusBox.style.display = "none";
+        }
+    }
+});
+
+function showStatus(message, isError = false) {
+    statusBox.style.display = "block";
+    statusBox.textContent = message;
+    statusBox.classList.toggle("error", isError);
+}
+
+documentForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const file = documentFile.files[0];
+
+    if (!file) {
+        showStatus("Please select a document first.", true);
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        showStatus("File exceeds the 10 MB size limit.", true);
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("document", file);
+    formData.append(
+        "source_language",
+        document.getElementById("sourceLanguage").value
+    );
+    formData.append(
+        "target_language",
+        document.getElementById("targetLanguage").value
+    );
+
+    translateButton.disabled = true;
+    translateButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Translating document...';
+
+    showStatus(
+        "Your document is being processed. This may take some time for larger files."
+    );
+
+    try {
+
+        const response = await fetch("/api/translate-document", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+
+            const errorData = await response.json();
+
+            throw new Error(
+                errorData.error || "Document translation failed."
+            );
+        }
+
+        const blob = await response.blob();
+
+        const url = window.URL.createObjectURL(blob);
+
+        const downloadLink = document.createElement("a");
+
+        downloadLink.href = url;
+        downloadLink.download =
+            file.name.replace(/\.[^/.]+$/, "") + "_translated.docx";
+
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+
+        window.URL.revokeObjectURL(url);
+
+        showStatus(
+            "Translation completed successfully! Your translated DOCX has been downloaded."
+        );
+
+    } catch (error) {
+
+        showStatus(error.message, true);
+
+    } finally {
+
+        translateButton.disabled = false;
+
+        translateButton.innerHTML =
+            '<i class="fa-solid fa-wand-magic-sparkles"></i> Translate Document';
+    }
+
+});
+
+</script>
+
+</body>
+</html>
